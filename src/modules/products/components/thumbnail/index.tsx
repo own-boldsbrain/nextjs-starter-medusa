@@ -25,24 +25,21 @@ const Thumbnail: React.FC<ThumbnailProps> = ({
   const initialImage = thumbnail || images?.[0]?.url
 
   return (
-    <Container
+    <div
       className={clx(
-        "relative w-full overflow-hidden p-4 bg-ui-bg-subtle shadow-elevation-card-rest rounded-large group-hover:shadow-elevation-card-hover transition-shadow ease-in-out duration-150",
+        "relative h-48 mb-6 overflow-hidden bg-surface-container-high",
         className,
-        {
-          "aspect-[11/14]": isFeatured,
-          "aspect-[9/16]": !isFeatured && size !== "square",
-          "aspect-[1/1]": size === "square",
-          "w-[180px]": size === "small",
-          "w-[290px]": size === "medium",
-          "w-[440px]": size === "large",
-          "w-full": size === "full",
-        }
       )}
       data-testid={dataTestid}
     >
       <ImageOrPlaceholder image={initialImage} size={size} />
-    </Container>
+
+      {/* Mock Tag for visual completeness per HTML reference */}
+      <div className="absolute top-3 left-3 bg-surface-container-lowest px-2 py-1 flex items-center gap-2">
+        <div className="w-1.5 h-1.5 rounded-full kinetic-gradient shadow-[0_0_8px_rgba(255,102,0,0.5)]"></div>
+        <span className="text-[0.6rem] font-bold uppercase tracking-widest text-[#e5e1e4]">In Stock</span>
+      </div>
+    </div>
   )
 }
 
@@ -54,15 +51,15 @@ const ImageOrPlaceholder = ({
     <Image
       src={image}
       alt="Thumbnail"
-      className="absolute inset-0 object-cover object-center"
+      className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-transform duration-500 absolute inset-0 object-center"
       draggable={false}
       quality={50}
       sizes="(max-width: 576px) 280px, (max-width: 768px) 360px, (max-width: 992px) 480px, 800px"
       fill
     />
   ) : (
-    <div className="w-full h-full absolute inset-0 flex items-center justify-center">
-      <PlaceholderImage size={size === "small" ? 16 : 24} />
+    <div className="w-full h-full absolute inset-0 flex items-center justify-center bg-surface-container-highest opacity-40">
+      <span className="material-symbols-outlined text-4xl text-outline">settings_input_component</span>
     </div>
   )
 }
